@@ -1,6 +1,7 @@
 import sys
 import os
 import time
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
@@ -12,9 +13,18 @@ from database import get_db_connection
 
 app = FastAPI(title="CyberLang API (Secured)")
 
+# 🌐 CORS Köprüsü Ekledik
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], 
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # 🛡️ GÜVENLİK VERİ YAPILARI (Hafızada Tutulur)
-REQUEST_LOGS = {}  # Hangi IP, ne zaman istek attı? {ip: [timestamp1, timestamp2]}
-BANNED_IPS = set() # Banlanan IP'lerin listesi
+REQUEST_LOGS = {}  
+BANNED_IPS = set() 
 
 class UserRegister(BaseModel):
     username: str
@@ -26,7 +36,7 @@ async def siber_guvenlik_duvari(request: Request, call_next):
     client_ip = request.client.host
     current_time = time.time()
 
-    # 1. Kontrol: IP zaten banlı listesinde mi?
+    # 1. Kontrol: IP zaten banlı listesinde mi? (Kesilen kısım onarıldı)
     if client_ip in BANNED_IPS:
         raise HTTPException(status_code=403, detail="IP adresiniz siber tehdit şüphesiyle BANLANMIŞTIR!")
 
@@ -50,7 +60,7 @@ async def siber_guvenlik_duvari(request: Request, call_next):
 
 @app.get("/")
 def read_root():
-    return {"status": "online", "message": "CyberLang API (WAF Korumalı) Aktif!"}
+    return {"status": "online", "message": "CyberLang API (WAF ve CORS Korumalı) Aktif!"}
 
 @app.get("/vocabulary/{path_type}/{level}")
 def get_vocabulary(path_type: str, level: str):
@@ -67,3 +77,37 @@ def get_vocabulary(path_type: str, level: str):
     words = cursor.fetchall()
     conn.close()
     return [dict(word) for word in words]
+@app.get("/grammar/{path_type}")
+def get_grammar_examples(path_type: str):
+    """Seçilen patikaya göre gramer örneklerini getirir."""
+    if path_type not in ['general', 'cybersecurity']:
+        raise HTTPException(status_code=400, detail="Geçersiz patika türü!")
+        
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT id, topic_name, english_sentence, turkish_translation FROM grammar_examples WHERE path_type = ?", 
+        (path_type,)
+    )
+    examples = cursor.fetchall()
+    conn.close()
+    return [dict(ex) for ex in examples]
+
+
+
+
+@app.post("/users/register")
+def register_user(user: UserRegister):
+    """Kullanıcı adını ve seçtiği patikayı veritabanına güvenli bir şekilde kaydeder."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    
+    # SQL Injection korumalı parametrik kayıt sorgusu
+    cursor.execute(
+        "INSERT INTO users (username, selected_path) VALUES (?, ?)",
+        (user.username, user.selected_path)
+    )
+    
+    conn.commit()
+    conn.close()
+    return {"status": "success", "message": f"Kullanıcı {user.username} başarıyla {user.selected_path} patikasına kaydedildi!"}
