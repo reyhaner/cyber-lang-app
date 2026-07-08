@@ -1,0 +1,13 @@
+# Sanal ortam klasörünü asla Git içine alma (Çok büyüktür ve gereksizdir)
+venv/
+.venv/
+env/
+
+# Python'ın otomatik ürettiği önbellek dosyalarını gizle
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Geçici veritabanı kilit dosyalarını alma
+*.db-journal
