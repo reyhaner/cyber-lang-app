@@ -3,237 +3,224 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberLang Intelligence Portal</title>
+    <title>CyberLang Hub</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .flip-card { perspective: 1000px; }
-        .flip-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            transform-style: preserve-3d;
-        }
+        body { background-color: #030712; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .flip-card { perspective: 1000px; position: relative; width: 100%; height: 18rem; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
         .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
-        .flip-card-front, .flip-card-back { 
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            border-radius: 1rem;
-        }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 0.5rem; }
         .flip-card-back { transform: rotateY(180deg); }
     </style>
 </head>
-<body class="bg-[#0b0f19] text-slate-100 min-h-screen flex flex-col justify-between">
+<body class="text-slate-300 min-h-screen flex flex-col items-center justify-center p-4">
 
-    <header class="border-b border-slate-800 bg-[#111827]/80 backdrop-blur px-6 py-4 flex justify-between items-center sticky top-0 z-50">
-        <div class="flex items-center gap-3">
-            <div class="h-3 w-3 rounded-full bg-cyan-500 animate-pulse"></div>
-            <span class="font-bold text-xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">CYBERLANG</span>
+    <div id="login-container" class="w-full max-w-md bg-[#0b0f19] border border-slate-800 p-8 rounded-xl shadow-2xl space-y-6">
+        <div class="text-center space-y-2">
+            <h1 class="text-2xl font-extrabold text-white tracking-widest">🔒 CYBERLANG_PORTAL</h1>
+            <p class="text-xs text-slate-500">Günlük 10 Yeni Kelime & 10 Yeni Kalıp İstasyonu</p>
         </div>
-        <div class="text-sm text-slate-400 font-mono flex items-center gap-2">
-            <span id="user-indicator" class="text-xs bg-slate-800 px-2.5 py-1 rounded border border-slate-700">Aktif Kullanıcı: Yok</span>
-        </div>
-    </header>
 
-    <main class="max-w-4xl w-full mx-auto p-6 flex-grow flex flex-col justify-center items-center gap-8">
-        
-        <div id="login-zone" class="w-full max-w-md bg-[#111827]/60 border border-slate-800 rounded-3xl p-8 space-y-6 backdrop-blur-md shadow-2xl">
-            <div class="text-center space-y-2">
-                <h2 class="text-2xl font-extrabold text-white">Siber Giriş Paneli</h2>
-                <p class="text-slate-400 text-xs">Sisteme kaydolmak için isminizi yazın ve hedefinizi seçin.</p>
-            </div>
-            
-            <div class="space-y-2">
-                <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Kullanıcı Adı</label>
-                <input id="username-input" type="text" placeholder="Örn: reyhan" class="w-full bg-[#1f2937]/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500 transition-all text-sm">
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Kullanıcı (Agent Name)</label>
+                <input type="text" id="username" placeholder="Örn: reyhan" class="w-full bg-[#111827] border border-slate-700 rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-cyan-500">
             </div>
 
-            <div class="space-y-2">
-                <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Hedef Eğitim Patikası</label>
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Patika Seçimi (Path)</label>
                 <div class="grid grid-cols-2 gap-3">
-                    <button onclick="selectPathType('cybersecurity')" id="path-cyber" class="p-3 rounded-xl border border-slate-700 bg-slate-800/40 text-xs font-bold text-slate-300 hover:border-cyan-500 transition-all">🛡️ Siber Güvenlik</button>
-                    <button onclick="selectPathType('general')" id="path-general" class="p-3 rounded-xl border border-slate-700 bg-slate-800/40 text-xs font-bold text-slate-300 hover:border-indigo-500 transition-all">🌍 Günlük İngilizce</button>
+                    <button type="button" id="btn-cyber" onclick="selectPath('cybersecurity')" class="border border-slate-700 bg-[#111827] text-slate-400 py-3 rounded text-xs font-bold uppercase cursor-pointer hover:border-cyan-500">
+                        🛡️ Siber Güvenlik
+                    </button>
+                    <button type="button" id="btn-general" onclick="selectPath('general')" class="border border-slate-700 bg-[#111827] text-slate-400 py-3 rounded text-xs font-bold uppercase cursor-pointer hover:border-purple-500">
+                        🌍 Genel İngilizce
+                    </button>
                 </div>
             </div>
 
-            <button onclick="submitRegistration()" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-900 font-bold py-3.5 rounded-xl shadow-lg shadow-cyan-500/10 hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 text-sm">
-                ⚡ Terminal Bağlantısını Başlat
+            <button type="button" onclick="loginAndConnect()" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white py-2.5 rounded font-bold text-sm tracking-wide cursor-pointer uppercase">
+                Tüneli Ateşle (Connect)
             </button>
-            <p id="login-error" class="text-center text-xs text-red-400 italic hidden"></p>
         </div>
+    </div>
 
-        <div id="study-zone" class="w-full hidden space-y-6 text-center">
-            <div class="space-y-2">
-                <h1 id="zone-title" class="text-3xl font-extrabold text-white tracking-tight">Eğitim Merkezindesiniz</h1>
-                <p class="text-slate-400 text-sm">Kartların üzerine tıklayarak veritabanından çekilen içerikleri analiz edin.</p>
-                
-                <div class="pt-4 flex flex-wrap justify-center gap-4">
-                    <button id="btn-vocab" onclick="fetchWords()" class="font-bold px-6 py-3 rounded-xl shadow-lg transition-all duration-300">
-                        📂 Kelime Haznesini Çek
-                    </button>
-                    <button id="btn-grammar" onclick="fetchGrammar()" class="font-bold px-6 py-3 rounded-xl shadow-lg transition-all duration-300">
-                        📝 Gramer Yapılarını Yükle
-                    </button>
-                    <button onclick="logOut()" class="bg-slate-800 hover:bg-slate-700 text-white font-medium px-4 py-3 rounded-xl text-xs transition-all">
-                        🔴 Oturumu Kapat
-                    </button>
-                </div>
+    <div id="dashboard-container" class="w-full max-w-5xl hidden space-y-6">
+        <div class="flex justify-between items-center border border-slate-800 bg-[#0b0f19] p-4 rounded-lg">
+            <div>
+                <h2 class="text-lg font-bold text-white">Agent: <span id="display-user" class="text-cyan-400">reyhan</span> 💻</h2>
+                <p class="text-xs text-slate-500">Patika: <span id="display-path" class="uppercase font-mono text-slate-400">...</span></p>
             </div>
-
-            <div id="status-message" class="text-sm text-slate-500 italic">Analiz bekleniyor...</div>
-            <div id="card-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-3xl mx-auto pt-4"></div>
+            <div class="flex gap-2">
+                <button onclick="viewArchive()" class="border border-emerald-700 bg-emerald-950/20 hover:bg-emerald-900/40 text-emerald-400 px-4 py-1.5 rounded text-xs font-bold uppercase cursor-pointer">🗄️ Arşivim</button>
+                <button onclick="logout()" class="border border-red-900/60 hover:border-red-600 text-red-500 px-4 py-1.5 rounded text-xs font-bold uppercase cursor-pointer">Kapat</button>
+            </div>
         </div>
 
-    </main>
+        <div class="grid grid-cols-2 gap-4 bg-[#0b0f19] border border-slate-800 p-4 rounded-lg">
+            <button onclick="loadContent('word')" class="bg-gradient-to-r from-cyan-700 to-blue-700 hover:from-cyan-600 hover:to-blue-600 text-white text-xs font-bold py-3 rounded uppercase tracking-wider cursor-pointer">
+                📋 Bugünün 10 Yeni Kelimesi
+            </button>
+            <button onclick="loadContent('phrase')" class="bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-600 hover:to-indigo-600 text-white text-xs font-bold py-3 rounded uppercase tracking-wider cursor-pointer">
+                💬 Bugünün 10 Kritik Kalıbı (Phrases)
+            </button>
+        </div>
 
-    <footer class="text-center py-4 border-t border-slate-950 text-xs text-slate-600 bg-[#080c14]">
-        CyberLang SecOps Project v0.5.0 • Veritabanı Kayıt Sistemi Aktif.
-    </footer>
+        <p class="text-xs font-mono text-slate-400 text-center" id="status-message">[*] Bir görev paketi seçin veya arşivi inceleyin.</p>
+        
+        <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
 
     <script>
-        let selectedPath = '';
-        let activeUser = '';
-        
-        const loginZone = document.getElementById('login-zone');
-        const studyZone = document.getElementById('study-zone');
-        const container = document.getElementById('card-container');
-        const statusMessage = document.getElementById('status-message');
-        const userIndicator = document.getElementById('user-indicator');
+        let selectedPath = "";
+        let currentAgent = "";
 
-        function selectPathType(path) {
+        // Giriş ekranındaki siber/genel butonlarının renk değişimi kontrolü
+        function selectPath(path) {
             selectedPath = path;
-            const cyberBtn = document.getElementById('path-cyber');
-            const generalBtn = document.getElementById('path-general');
-            
-            if (path === 'cybersecurity') {
-                cyberBtn.className = "p-3 rounded-xl border-2 border-cyan-500 bg-cyan-950/30 text-xs font-bold text-cyan-400 transition-all";
-                generalBtn.className = "p-3 rounded-xl border border-slate-700 bg-slate-800/40 text-xs font-bold text-slate-300 transition-all";
-            } else {
-                generalBtn.className = "p-3 rounded-xl border-2 border-indigo-500 bg-indigo-950/30 text-xs font-bold text-indigo-400 transition-all";
-                cyberBtn.className = "p-3 rounded-xl border border-slate-700 bg-slate-800/40 text-xs font-bold text-slate-300 transition-all";
-            }
+            document.getElementById("btn-cyber").className = path === "cybersecurity" ? "border border-cyan-500 bg-cyan-950/40 text-cyan-400 py-3 rounded text-xs font-bold uppercase cursor-pointer" : "border border-slate-700 bg-[#111827] text-slate-400 py-3 rounded text-xs font-bold uppercase cursor-pointer";
+            document.getElementById("btn-general").className = path === "general" ? "border border-purple-500 bg-purple-950/40 text-purple-400 py-3 rounded text-xs font-bold uppercase cursor-pointer" : "border border-slate-700 bg-[#111827] text-slate-400 py-3 rounded text-xs font-bold uppercase cursor-pointer";
         }
 
-        async function submitRegistration() {
-            const username = document.getElementById('username-input').value.trim();
-            const errorLabel = document.getElementById('login-error');
+        // Tüneli ateşleme (Giriş yapma) fonksiyonu
+        async function loginAndConnect() {
+            currentAgent = document.getElementById("username").value.trim();
+            if (!currentAgent || !selectedPath) return alert("Eksik bilgi!");
             
-            if (!username || !selectedPath) {
-                errorLabel.innerText = "[🚨] Hata: Kullanıcı adı ve patika seçimi zorunludur!";
-                errorLabel.classList.remove('hidden');
-                return;
-            }
-            errorLabel.classList.add('hidden');
-
             try {
-                const response = await fetch('http://127.0.0.1:8000/users/register', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username: username, selected_path: selectedPath })
+                const response = await fetch("http://127.0.0.1:8000/users/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username: currentAgent, selected_path: selectedPath })
                 });
-
                 if (response.ok) {
-                    activeUser = username;
-                    userIndicator.innerText = `Kullanıcı: ${activeUser} | ${selectedPath === 'cybersecurity' ? '🛡️' : '🌍'}`;
-                    
-                    loginZone.classList.add('hidden');
-                    studyZone.classList.remove('hidden');
-                    configureStudyEnvironment();
+                    document.getElementById("login-container").classList.add("hidden");
+                    document.getElementById("dashboard-container").classList.remove("hidden");
+                    document.getElementById("display-user").innerText = currentAgent;
+                    document.getElementById("display-path").innerText = selectedPath === "cybersecurity" ? "🛡️ Siber Güvenlik" : "🌍 Genel İngilizce";
                 }
-            } catch (error) {
-                errorLabel.innerText = "[🚨] Kritik Hata: API sunucusuna bağlanılamadı!";
-                errorLabel.classList.remove('hidden');
-            }
+            } catch (e) { alert("Backend kapalı! Uvicorn sunucusunu çalıştırın."); }
         }
 
-        function configureStudyEnvironment() {
-            container.innerHTML = "";
-            statusMessage.innerText = "Sistem doğrulanmış kimlikle açıldı. Verileri çekebilirsiniz.";
+        // Kelimeleri veya Kalıpları getiren ana operasyonel fonksiyon
+        async function loadContent(type) {
+            const statusMessage = document.getElementById("status-message");
+            const container = document.getElementById("cards-container");
             
-            if (selectedPath === 'cybersecurity') {
-                document.getElementById('zone-title').innerText = "🛡️ Siber Güvenlik Operasyon Merkezi";
-                document.getElementById('btn-vocab').className = "bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-900 font-bold px-6 py-3 rounded-xl shadow-lg text-sm";
-                document.getElementById('btn-grammar').className = "bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-900 font-bold px-6 py-3 rounded-xl shadow-lg text-sm";
-            } else {
-                document.getElementById('zone-title').innerText = "🌍 Günlük İngilizce Gelişim Alanı";
-                document.getElementById('btn-vocab').className = "bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg text-sm";
-                document.getElementById('btn-grammar').className = "bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg text-sm";
-            }
-        }
+            statusMessage.className = "text-xs font-mono text-slate-400 text-center";
+            statusMessage.innerHTML = "[*] Veriler süzülüyor...";
+            container.innerHTML = "";
 
-        function logOut() {
-            studyZone.classList.add('hidden');
-            loginZone.classList.remove('hidden');
-            document.getElementById('username-input').value = '';
-            selectedPath = '';
-            userIndicator.innerText = "Aktif Kullanıcı: Yok";
-        }
-
-        async function fetchWords() {
-            statusMessage.innerHTML = "[*] Veriler tünelden süzülüyor...";
-            container.innerHTML = ""; 
-            const colorClass = selectedPath === 'cybersecurity' ? 'text-cyan-400' : 'text-indigo-400';
+            const endpoint = type === 'word' ? `vocabulary/${currentAgent}/${selectedPath}` : `phrases/${currentAgent}/${selectedPath}`;
+            const colorClass = selectedPath === 'cybersecurity' ? 'text-cyan-400' : 'text-purple-400';
 
             try {
-                const response = await fetch(`http://127.0.0.1:8000/vocabulary/${selectedPath}/B2`);
+                const response = await fetch(`http://127.0.0.1:8000/${endpoint}`);
                 const data = await response.json();
-                statusMessage.innerHTML = `[+] Başarıyla <b>${data.length}</b> kelime yüklendi.`;
+                
+                // 🔒 GÜNLÜK HAK/KİLİT KONTROLÜ
+                if (data.length === 0) {
+                    container.innerHTML = "";
+                    statusMessage.className = "text-xs font-mono text-red-500 bg-red-950/20 py-3 rounded border border-red-900/40 px-4 text-center w-full max-w-xl mx-auto block";
+                    statusMessage.innerHTML = "[🔒] BUGÜNLÜK SİBER GÖREV LİMİTİNE ULAŞTINIZ!<br>Bugünün 10 ögesini başarıyla tamamladınız. Yeni kelime ve kalıplar 24 saat sonra otomatik olarak açılacak. Dinlenmeye geçebilirsiniz Agent.";
+                    return;
+                }
+
+                statusMessage.innerHTML = `[+] Bugünlük <b>${data.length}</b> taze içerik API ile çekildi.`;
 
                 data.forEach(item => {
+                    const title = type === 'word' ? item.word : item.phrase;
+                    const subtitle = type === 'word' ? `SEVİYE: ${item.level}` : 'PRATİK KALIP';
+                    const sentence = type === 'word' ? item.sample_sentence : item.sample_usage;
+                    const translation = type === 'word' ? item.sentence_translation : item.usage_translation;
+
                     container.innerHTML += `
-                        <div class="flip-card w-full h-40 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                        <div id="item-card-${type}-${item.id}" class="flip-card cursor-pointer" onclick="if(event.target.tagName!=='BUTTON') this.classList.toggle('flipped')">
                             <div class="flip-card-inner">
-                                <div class="flip-card-front border border-slate-800 bg-[#111827]/60 flex flex-col justify-center items-center p-4 hover:border-slate-600 transition-all">
-                                    <span class="text-[10px] font-semibold ${colorClass} bg-slate-900 px-2 py-0.5 rounded border border-slate-700 mb-2 uppercase">${item.level}</span>
-                                    <h3 class="text-xl font-bold text-white tracking-wide">${item.word}</h3>
-                                    <p class="text-[11px] text-slate-500 mt-2">🔍 Anlamı için tıkla</p>
+                                <div class="flip-card-front border border-slate-800 bg-[#0b0f19]/80 flex flex-col justify-center items-center p-4 hover:border-slate-600 transition-all rounded-lg">
+                                    <span class="text-[9px] font-semibold ${colorClass} bg-slate-900 px-2 py-0.5 rounded border border-slate-700 mb-2 uppercase">${subtitle}</span>
+                                    <h3 class="text-lg font-bold text-white tracking-wide px-2">${title}</h3>
+                                    <p class="text-[9px] text-slate-500 mt-4 font-mono">[ ANALİZ İÇİN TIKLA ]</p>
                                 </div>
-                                <div class="flip-card-back bg-gradient-to-br from-slate-900 to-slate-950 flex flex-col justify-center items-center p-4 border border-slate-800">
-                                    <span class="text-[10px] text-slate-400 font-mono mb-2">TÜRKÇE ANLAMI</span>
-                                    <p class="text-base font-bold text-center px-4">${item.meaning}</p>
+                                <div class="flip-card-back bg-gradient-to-br from-slate-900 to-[#070b12] flex flex-col justify-center items-center p-4 border border-slate-800 rounded-lg text-center justify-between py-4">
+                                    <div>
+                                        <span class="text-[9px] text-slate-500 font-mono block">ANLAMI:</span>
+                                        <p class="text-xs text-white font-bold uppercase">${item.meaning}</p>
+                                    </div>
+                                    <div class="border-t border-slate-800/80 w-full pt-2">
+                                        <p class="text-xs text-slate-300 italic px-2">"${sentence}"</p>
+                                    </div>
+                                    <div class="w-full">
+                                        <p class="text-[10px] ${colorClass} bg-slate-950/80 py-1 px-2 rounded border border-slate-800/60 font-semibold mb-2">${translation}</p>
+                                        <button onclick="markAsLearned(${item.id}, '${type}')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] py-1.5 rounded uppercase tracking-wider cursor-pointer transition-colors">
+                                            ✅ Öğrenildi
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>`;
                 });
-            } catch (error) { statusMessage.innerText = "[🚨] Bağlantı Hatası!"; }
+            } catch (e) { statusMessage.innerText = "[🚨] Veri hatası! Sunucu bağlantısı kesildi."; }
         }
 
-        async function fetchGrammar() {
-            statusMessage.innerHTML = "[*] Yapılar analiz ediliyor...";
-            container.innerHTML = ""; 
-            const colorClass = selectedPath === 'cybersecurity' ? 'text-emerald-400' : 'text-pink-400';
+        // Kelimeyi öğrendim olarak işaretleme ve ekrandan düşürme fonksiyonu
+        async function markAsLearned(id, type) {
+            try {
+                const response = await fetch("http://127.0.0.1:8000/items/learn", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username: currentAgent, item_id: id, item_type: type })
+                });
+                if (response.ok) {
+                    const card = document.getElementById(`item-card-${type}-${id}`);
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.8)';
+                    card.style.transition = 'all 0.4s ease';
+                    setTimeout(() => card.remove(), 400);
+                }
+            } catch (e) { alert("Öğrenme durumu kaydedilemedi!"); }
+        }
+
+        // Arşivlenen (öğrenilen) tüm ögeleri çeken fonksiyon
+        async function viewArchive() {
+            const statusMessage = document.getElementById("status-message");
+            const container = document.getElementById("cards-container");
+            statusMessage.innerHTML = "[*] Arşiv logları analiz ediliyor...";
+            container.innerHTML = "";
 
             try {
-                const response = await fetch(`http://127.0.0.1:8000/grammar/${selectedPath}`);
+                const response = await fetch(`http://127.0.0.1:8000/items/archive/${currentAgent}`);
                 const data = await response.json();
-                statusMessage.innerHTML = `[+] Başarıyla <b>${data.length}</b> gramer yapısı yüklendi.`;
+                
+                if (data.archive.length === 0) {
+                    statusMessage.innerHTML = "[!] Arşiviniz henüz boş. Kelimeleri öğrendikçe burası dolacak!";
+                    return;
+                }
 
-                data.forEach(item => {
+                statusMessage.innerHTML = `[📂] Toplam <b>${data.archive.length}</b> adet başarıyla öğrenilmiş öge arşivlendi.`;
+
+                data.archive.forEach(item => {
+                    const typeColor = item.type === 'Kelime' ? 'border-cyan-800 bg-cyan-950/30 text-cyan-400' : 'border-purple-800 bg-purple-950/30 text-purple-400';
                     container.innerHTML += `
-                        <div class="flip-card w-full h-48 cursor-pointer" onclick="this.classList.toggle('flipped')">
-                            <div class="flip-card-inner">
-                                <div class="flip-card-front border border-slate-800 bg-[#111827]/60 flex flex-col justify-center items-center p-4 hover:border-slate-600 transition-all">
-                                    <span class="text-[10px] font-semibold ${colorClass} bg-slate-900 px-2 py-0.5 rounded border border-slate-700 mb-2 uppercase">${item.topic_name}</span>
-                                    <p class="text-sm font-medium text-white px-4 italic">"${item.english_sentence}"</p>
-                                    <p class="text-[11px] text-slate-500 mt-3">🔍 Türkçe Çeviri</p>
-                                </div>
-                                <div class="flip-card-back bg-gradient-to-br from-slate-900 to-slate-950 flex flex-col justify-center items-center p-4 border border-slate-800">
-                                    <span class="text-[10px] text-slate-400 font-mono mb-2">TÜRKÇE ÇEVİRİSİ</span>
-                                    <p class="text-sm font-bold text-center px-4 leading-relaxed">${item.turkish_translation}</p>
-                                </div>
+                        <div class="border border-slate-800 bg-[#0b0f19]/60 p-5 rounded-lg flex flex-col justify-between space-y-3 shadow-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border ${typeColor}">${item.type}</span>
+                                <span class="text-[9px] text-slate-600 font-mono">ID: # ${item.id}</span>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-white tracking-wide">${item.title}</h4>
+                                <p class="text-xs text-slate-400 mt-1 font-medium">Anlamı: ${item.meaning}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] text-emerald-500 font-bold font-mono">✓ MASTERED</span>
                             </div>
                         </div>`;
                 });
-            } catch (error) { statusMessage.innerText = "[🚨] Bağlantı Hatası!"; }
+            } catch (e) { statusMessage.innerText = "[🚨] Arşiv verileri çekilemedi!"; }
         }
+
+        function logout() { location.reload(); }
     </script>
 </body>
 </html>
